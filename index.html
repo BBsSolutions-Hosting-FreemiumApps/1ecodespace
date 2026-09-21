@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Page App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin-globe {
+            from { background-position: 0 0; }
+            to { background-position: -200px 0; }
+        }
+        #splash-globe {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-image:
+                repeating-linear-gradient(90deg, rgba(99,102,241,0.6) 0 2px, transparent 2px 20px),
+                repeating-linear-gradient(0deg, rgba(99,102,241,0.4) 0 2px, transparent 2px 20px),
+                radial-gradient(circle at 30% 30%, #4f46e5, #1e1b4b 70%);
+            background-size: 200px 200px, 200px 200px, cover;
+            box-shadow: 0 0 60px 10px rgba(99,102,241,0.5), inset -10px -10px 30px rgba(0,0,0,0.6);
+            animation: spin-globe 3s linear infinite;
+        }
+        #splash-screen {
+            transition: opacity 0.8s ease-out;
+        }
+        #splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-slate-900 text-white flex flex-col justify-between select-none">
+
+    <!-- SPLASH SCREEN / PRELOADER -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950">
+        <div id="splash-globe"></div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var splash = document.getElementById('splash-screen');
+                splash.classList.add('fade-out');
+                setTimeout(function () {
+                    splash.remove();
+                }, 800);
+            }, 4500);
+        });
+    </script>
+
+    <!-- HEADER (Met verwerkte footer-links) -->
+    <header class="w-full p-6 flex justify-between items-center z-20">
+        <!-- Logo -->
+        <div class="text-2xl font-black tracking-wider text-indigo-500">
+            MERKNAAM
+        </div>
+
+        <!-- Menu / Navigatie (Inclusief Footer Info) -->
+        <nav class="hidden md:flex space-x-6 items-center text-sm font-medium">
+            <a href="#home" class="hover:text-indigo-400 transition">Home</a>
+            <a href="#over" class="hover:text-indigo-400 transition">Over ons</a>
+            <a href="#contact" class="hover:text-indigo-400 transition">Contact</a>
+            
+            <!-- Footer-scheiding & links binnen de header -->
+            <span class="text-slate-700">|</span>
+            <a href="#privacy" class="text-xs text-slate-400 hover:text-white transition">Privacy</a>
+            <a href="#voorwaarden" class="text-xs text-slate-400 hover:text-white transition">Voorwaarden</a>
+        </nav>
+
+        <!-- Mobile Menu Knop (voor kleine schermen) -->
+        <button class="md:hidden text-slate-300 hover:text-white focus:outline-none">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- HERO (MAIN - Vult de volledige resterende hoogte) -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 z-10">
+        <!-- Sub-badge -->
+        <span class="px-4 py-1.5 text-xs font-semibold tracking-wider text-indigo-400 uppercase bg-indigo-950/80 rounded-full border border-indigo-800/50 mb-6">
+            100vh No-Scroll Ervaring
+        </span>
+
+        <!-- Hoofdtitel -->
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4 max-w-3xl leading-tight">
+            Direct ter zake. Enkel wat telt.
+        </h1>
+
+        <!-- Subtitel -->
+        <p class="text-base sm:text-lg text-slate-400 max-w-xl mb-8">
+            Geen overbodige content of nodeloos gescroll. Alles in één krachtige en overzichtelijke oogopslag.
+        </p>
+
+        <!-- Actieknoppen -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <a href="#actie" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95">
+                Aan de slag
+            </a>
+            <a href="#info" class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition transform active:scale-95">
+                Meer informatie
+            </a>
+        </div>
+    </main>
+
+    <!-- Subtiele onderrand om de 100vh optisch af te kaderen -->
+    <div class="w-full h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-20"></div>
+
+</body>
+</html>
