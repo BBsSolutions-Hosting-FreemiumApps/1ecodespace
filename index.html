@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" translate="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
   <title>OiCoi — Hosting &amp; webdesign studio</title>
   <meta name="description" content="OiCoi is een hosting- en webdesignstudio. Wij ontwerpen merksites en houden ze snel, veilig en online — van eerste schets tot managed hosting.">
   <meta name="theme-color" content="#090b0e">
@@ -15,7 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b0e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23c9a36a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%237dceb0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@360;420;520;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #090b0e;
@@ -45,9 +46,9 @@
         var(--ink);
       color: var(--paper);
       font-family: Outfit, system-ui, sans-serif;
-      font-weight: 420;
+      font-weight: 400;
       line-height: 1.55;
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
     }
     body::before {
       content: "";
@@ -88,7 +89,7 @@
       color: var(--brass);
     }
 
-    .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.03em; }
+    .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
     .lede { color: var(--paper-dim); max-width: 42rem; font-size: 1.05rem; }
 
     .btn {
@@ -102,7 +103,7 @@
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--paper); color: var(--ink); font-weight: 560; }
+    .btn-primary { background: var(--paper); color: var(--ink); font-weight: 600; }
     .btn-primary:hover { background: #fff; }
     .btn-ghost {
       border: 1px solid var(--line-strong);
@@ -212,11 +213,17 @@
     .trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px 28px;
+      gap: 10px;
       color: var(--muted);
       font-size: 0.92rem;
     }
-    .trust b { color: var(--paper); font-weight: 560; }
+    .trust span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(243, 238, 228, 0.03);
+    }
+    .trust b { color: var(--paper); font-weight: 600; }
 
     .panel {
       background: linear-gradient(180deg, rgba(243,238,228,0.05), rgba(243,238,228,0.02));
@@ -356,8 +363,8 @@
         var(--ink-2);
       transform: translateY(-8px);
     }
-    .price { font-size: 2.4rem; margin: 16px 0 6px; }
-    .price span { font-size: 1rem; color: var(--muted); }
+    .price { font-size: 2.4rem; margin: 16px 0 4px; line-height: 1; }
+    .per { font-size: 0.95rem; color: var(--muted); margin-bottom: 4px; }
     .plan ul { list-style: none; margin: 20px 0 28px; display: grid; gap: 10px; color: var(--paper-dim); flex: 1; }
     .plan li::before { content: "→ "; color: var(--brass); }
 
@@ -481,11 +488,29 @@
       height: 100%;
       background: #0d1116;
       border-left: 1px solid var(--line);
-      padding: 90px 28px 28px;
-      display: grid;
-      align-content: start;
-      gap: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-size: 1.2rem;
+    }
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .drawer nav a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-close {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      color: var(--paper);
     }
 
     .modal {
@@ -564,13 +589,16 @@
 
   <div class="drawer" id="drawer" hidden>
     <nav aria-label="Mobiel menu">
+      <div class="drawer-top">
+        <span class="brand">OiCoi</span>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Menu sluiten">×</button>
+      </div>
       <a href="#diensten">Diensten</a>
       <a href="#werkwijze">Werkwijze</a>
       <a href="#pakketten">Pakketten</a>
       <a href="#over">Over</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <button type="button" data-close-drawer>Sluiten</button>
     </nav>
   </div>
 
@@ -579,7 +607,7 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span> Studio · Hosting · Onderhoud</p>
-          <h1 class="serif">Sites die blijven staan. <em>Hosting die blijft draaien.</em></h1>
+          <h1 class="serif">Sites die blijven staan.<br><em>Hosting die blijft draaien.</em></h1>
           <p class="lede">OiCoi is een hosting- en webdesignstudio. Wij ontwerpen merksites, zetten ze live en houden ze snel, veilig en bereikbaar — zonder dat je drie leveranciers hoeft te bellen.</p>
           <div class="hero-actions">
             <a class="btn btn-brass" href="#contact">Vraag een voorstel</a>
@@ -716,7 +744,8 @@
           <article class="plan">
             <p class="mono">Start</p>
             <h3 class="serif">Landing</h3>
-            <p class="price serif">€890 <span>+ €19/mnd hosting</span></p>
+            <p class="price serif">€890</p>
+            <p class="per">plus €19 per maand hosting</p>
             <ul>
               <li>Eén sterke landingspagina</li>
               <li>Mobiel-first ontwerp</li>
@@ -729,7 +758,8 @@
           <article class="plan featured">
             <p class="mono">Meest gekozen</p>
             <h3 class="serif">Studio</h3>
-            <p class="price serif">€2.490 <span>+ €29/mnd hosting</span></p>
+            <p class="price serif">€2.490</p>
+            <p class="per">plus €29 per maand hosting</p>
             <ul>
               <li>5–8 pagina’s merksite</li>
               <li>CMS voor zelf wijzigen</li>
@@ -743,6 +773,7 @@
             <p class="mono">Atelier</p>
             <h3 class="serif">Op maat</h3>
             <p class="price serif">Op aanvraag</p>
+            <p class="per">voorstel na een kort gesprek</p>
             <ul>
               <li>Shop, portal of custom flows</li>
               <li>Integraties &amp; animatie</li>
