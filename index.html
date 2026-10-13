@@ -46,6 +46,10 @@
             height: 100vh;
             height: 100dvh;
         }
+        /* Hero-knoppen zitten in hetzelfde midden als het venster; verberg ze zolang een modal open is. */
+        body:has(.modal-overlay:not(.hidden)) main {
+            visibility: hidden;
+        }
     </style>
 </head>
 <body class="app-shell w-screen overflow-hidden bg-slate-900 text-white flex flex-col justify-between select-none">
