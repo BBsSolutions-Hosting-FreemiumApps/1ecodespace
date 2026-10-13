@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Single Page App</title>
+    <title>OiCoi OyKoy — Direct ter zake</title>
+    <meta name="description" content="OiCoi OyKoy: direct ter zake, in één oogopslag. go4Earth.">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -19,7 +20,8 @@
             width: 160px;
             height: 160px;
             border-radius: 50%;
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg');
+            /* Eigen textuur in assets/. Gebaseerd op Natural Earth-landdata (publiek domein). */
+            background-image: url('assets/globe.jpg');
             background-size: 400px 200px;
             background-repeat: repeat-x;
             box-shadow:
@@ -44,6 +46,10 @@
             height: 100vh;
             height: 100dvh;
         }
+        /* Hero-knoppen zitten in hetzelfde midden als het venster; verberg ze zolang een modal open is. */
+        body:has(.modal-overlay:not(.hidden)) main {
+            visibility: hidden;
+        }
     </style>
 </head>
 <body class="app-shell w-screen overflow-hidden bg-slate-900 text-white flex flex-col justify-between select-none">
@@ -52,7 +58,7 @@
     <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-slate-950">
         <div id="splash-globe"></div>
         <p id="splash-text" class="px-4 text-center text-lg sm:text-2xl font-bold tracking-wide text-white">
-            go4Earth = <span class="text-indigo-400">Oicoi.com</span>
+            go4Earth = <span class="text-indigo-400">OiCoi OyKoy</span>
         </p>
     </div>
 
@@ -111,7 +117,7 @@
     </header>
 
     <!-- HERO (MAIN - Vult de volledige resterende hoogte) -->
-    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 z-10">
+    <main id="home" class="flex-1 flex flex-col items-center justify-center text-center px-4 z-10">
         <!-- Sub-badge -->
         <span class="px-4 py-1.5 text-xs font-semibold tracking-wider text-indigo-400 uppercase bg-indigo-950/80 rounded-full border border-indigo-800/50 mb-4 sm:mb-6">
             100vh No-Scroll Ervaring
@@ -129,12 +135,12 @@
 
         <!-- Actieknoppen -->
         <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <a href="#actie" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95">
+            <button type="button" onclick="openModal('modal-actie')" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95 cursor-pointer">
                 Aan de slag
-            </a>
-            <a href="#info" class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition transform active:scale-95">
+            </button>
+            <button type="button" onclick="openModal('modal-info')" class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition transform active:scale-95 cursor-pointer">
                 Meer informatie
-            </a>
+            </button>
         </div>
     </main>
 
@@ -178,7 +184,44 @@
             <button type="button" onclick="closeModal('modal-voorwaarden')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
             <h2 class="text-xl font-bold text-indigo-400 mb-3">Voorwaarden</h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-                Door deze website te gebruiken ga je akkoord met onze algemene voorwaarden. Alle content is eigendom van OiCoi OyKoy, tenzij anders vermeld. Voorwaarden kunnen op elk moment gewijzigd worden; de meest recente versie is steeds via deze pagina te raadplegen.
+                Door deze website te gebruiken ga je akkoord met onze algemene voorwaarden. Alle content is eigendom van OiCoi OyKoy, tenzij anders vermeld. De wereldbol op het startscherm is een eigen weergave op basis van Natural Earth-landdata (publiek domein). Voorwaarden kunnen op elk moment gewijzigd worden; de meest recente versie is steeds via deze pagina te raadplegen.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-actie" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-actie')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-actie')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Aan de slag</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                OiCoi OyKoy begint met één concrete vraag: wat moet in één oogopslag duidelijk zijn?
+            </p>
+            <ol class="text-sm text-slate-300 leading-relaxed space-y-2 list-decimal list-inside mb-5">
+                <li>Schrijf in twee zinnen wat je bezoeker moet doen of begrijpen.</li>
+                <li>Mail dat naar <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a>.</li>
+                <li>Of bekijk eerst voorbeelden op <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">b-t-w.top</a>.</li>
+            </ol>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="mailto:info@myfreemium.app" class="px-4 py-2.5 text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition">Stuur een mail</a>
+                <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 text-center bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-semibold rounded-xl border border-slate-600 transition">Open b-t-w.top</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-info" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-info')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-info')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Meer informatie</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                OiCoi OyKoy maakt digitale ervaringen zonder omwegen. De hele boodschap past op één scherm: geen lange pagina en geen knoppen die nergens heen gaan.
+            </p>
+            <ul class="text-sm text-slate-300 leading-relaxed space-y-2 list-disc list-inside mb-3">
+                <li><span class="text-white">go4Earth</span> is de lijn van OiCoi OyKoy: helder, rond en direct.</li>
+                <li>Splash, hero en vensters blijven binnen de schermhoogte, ook op mobiel.</li>
+                <li>Over ons, contact, privacy en voorwaarden open je in hetzelfde scherm.</li>
+            </ul>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Vragen? Mail <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a> of kijk op <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">b-t-w.top</a>.
             </p>
         </div>
     </div>
