@@ -634,7 +634,7 @@
     </nav>
   </div>
 
-  <main id="main" tabindex="-1">
+  <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
@@ -983,6 +983,14 @@
       var header = document.getElementById("header");
       var drawer = document.getElementById("drawer");
       var year = document.getElementById("year");
+      var main = document.getElementById("main");
+      var skip = document.querySelector("a.skip");
+      if (skip && main) {
+        skip.addEventListener("click", function () {
+          main.tabIndex = -1;
+          main.focus({ preventScroll: true });
+        });
+      }
       if (year) year.textContent = String(new Date().getFullYear());
 
       function onScroll() {
