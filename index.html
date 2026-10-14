@@ -297,7 +297,7 @@
       to { transform: translateX(-50%); }
     }
 
-    section { padding: 92px 0; }
+    section { padding: 92px 0; scroll-margin-top: calc(var(--header) + 8px); }
     .section-head { max-width: 640px; margin-bottom: 42px; }
     .section-head h2, .split h2, .faq h2, .contact-copy h2 {
       font-size: clamp(2.2rem, 4vw, 3.4rem);
@@ -408,7 +408,7 @@
     }
     summary {
       cursor: pointer;
-      font-weight: 540;
+      font-weight: 500;
       list-style: none;
       display: flex;
       justify-content: space-between;
@@ -562,7 +562,7 @@
     }
   </style>
 </head>
-<body>
+<body class="notranslate">
   <a class="skip" href="#main">Ga naar inhoud</a>
 
   <header class="site" id="header">
@@ -665,7 +665,7 @@
       <div class="wrap">
         <div class="section-head">
           <p class="mono">01 / Diensten</p>
-          <h2 class="serif">Alles wat een site nodig heeft, minus de ruis.</h2>
+          <h2 class="serif">Alles wat een site nodig heeft — minus de ruis.</h2>
           <p class="lede">Geen losse offertes voor “even een WordPress-installatie” en daarna een andere partij voor hosting. OiCoi levert het geheel: ontwerp, bouw, publicatie en beheer.</p>
         </div>
         <div class="cards">
